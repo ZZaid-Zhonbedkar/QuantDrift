@@ -41,11 +41,6 @@ QuantDrift sits beneath your model or tensor pipeline as a lightweight execution
 * **Hybrid architecture:** Low-level C kernels handle tight, cache-friendly inner math loops; Rust manages safe memory arenas, tile state, and hysteresis transitions; Python provides a clean frontend for testing, benchmarking, and integration with NumPy or CPU-based ML workflows.
 * **Composable, not monolithic:** Designed as a focused runtime building block that can plug into larger software AI systems wherever memory efficiency and numerical stability both matter.
 
----
-
-## Roadmap
-
-The implementation roadmap is maintained in [docs/milestones.md](docs/milestones.md). Milestone 1 is complete: the native kernel foundation, Rust FFI, tiled runtime skeleton, and initial tests are now present. The Python bridge and CLI are scheduled for later milestones after the core execution semantics stabilize.
 
 ## Status
 
