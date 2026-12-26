@@ -1,0 +1,39 @@
+[build-system]
+requires = ["maturin>=1.16,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "quantdrift"
+version = "0.1.0"
+description = "A pure-software, two-tier precision execution runtime for low-memory, CPU-only AI workloads."
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.4,<3.0",
+]
+keywords = ["ai", "quantization", "cpu", "runtime", "rust", "low-memory"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: C",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.scripts]
+qdrift = "quantdrift.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0,<10.0",
+]
+
+[tool.maturin]
+python-source = "python"
+module-name = "quantdrift._native"
+features = ["python"]
+strip = true
